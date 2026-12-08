@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karma Realty | Real Estate Agency</title>
+  <meta name="description" content="Buy, sell, rent and manage property with a local real estate team you can trust." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1d2b3a;
+      --accent: #c8a45d;
+      --accent-dark: #a9873f;
+      --light: #f6f4ef;
+      --text: #333;
+      --muted: #777;
+      --white: #fff;
+      --radius: 6px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text); line-height: 1.6; background: var(--white); }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 90%; max-width: 1240px; margin: 0 auto; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary); line-height: 1.2; }
+    .section { padding: 90px 0; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title span { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 600; }
+    .section-title h2 { font-size: 40px; margin-top: 10px; }
+    .section-title p { max-width: 620px; margin: 15px auto 0; color: var(--muted); }
+    .btn {
+      display: inline-block; padding: 14px 32px; background: var(--accent); color: var(--white);
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 13px;
+      border-radius: var(--radius); border: 2px solid var(--accent); cursor: pointer; transition: .3s;
+    }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-outline { background: transparent; color: var(--white); border-color: var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--primary); border-color: var(--white); }
+
+    /* ---------- Top bar ---------- */
+    .topbar { background: var(--primary); color: #cfd6de; font-size: 13px; padding: 8px 0; }
+    .topbar .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .topbar a:hover { color: var(--accent); }
+    .topbar .social a { margin-left: 15px; }
+
+    /* ---------- Header ---------- */
+    header { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 15px rgba(0,0,0,.06); }
+    header .container { display: flex; align-items: center; justify-content: space-between; height: 85px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: var(--accent);
+      display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700;
+    }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary); font-weight: 700; line-height: 1; }
+    .logo-text small { display: block; font-family: 'Montserrat'; font-size: 10px; letter-spacing: 5px; color: var(--accent); margin-top: 4px; }
+    nav ul { list-style: none; display: flex; gap: 32px; align-items: center; }
+    nav > ul > li { position: relative; }
+    nav a { font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); transition: .3s; }
+    nav a:hover { color: var(--accent); }
+    .dropdown {
+      position: absolute; top: 140%; left: 0; background: var(--white); min-width: 200px;
+      box-shadow: var(--shadow); border-top: 3px solid var(--accent); opacity: 0; visibility: hidden; transition: .3s;
+      display: block !important;
+    }
+    .dropdown li a { display: block; padding: 11px 20px; font-size: 13px; text-transform: none; border-bottom: 1px solid #f0f0f0; }
+    nav li:hover .dropdown { opacity: 1; visibility: visible; top: 100%; }
+    .nav-cta { padding: 11px 22px; }
+    nav .nav-cta { color: var(--white); }
+    nav .nav-cta:hover { color: var(--white); }
+    .menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--primary); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 88vh; display: flex; align-items: center; color: var(--white);
+      background: linear-gradient(rgba(20,30,42,.6), rgba(20,30,42,.6)),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80') center/cover;
+    }
+    .hero-content { max-width: 760px; }
+    .hero h1 { color: var(--white); font-size: 58px; margin-bottom: 20px; }
+    .hero p { font-size: 18px; margin-bottom: 40px; font-weight: 300; }
+    .search-box { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .search-tabs { display: flex; background: var(--primary); }
+    .search-tabs button {
+      flex: 1; padding: 15px; background: none; border: none; color: #cfd6de; font-family: inherit;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: .3s;
+    }
+    .search-tabs button.active { background: var(--white); color: var(--primary); }
+    .search-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; padding: 20px; }
+    .search-form input, .search-form select {
+      padding: 14px; border: 1px solid #ddd; border-radius: var(--radius); font-family: inherit; font-size: 14px; color: var(--text);
+    }
+
+    /* ---------- Stats ---------- */
+    .stats { background: var(--primary); color: var(--white); padding: 50px 0; }
+    .stats .container { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 30px; }
+    .stat h3 { color: var(--accent); font-size: 44px; }
+    .stat p { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: #cfd6de; }
+
+    /* ---------- Properties ---------- */
+    .properties { background: var(--light); }
+    .property-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .property-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: .35s; }
+    .property-card:hover { transform: translateY(-8px); }
+    .property-img { position: relative; height: 240px; overflow: hidden; }
+    .property-img img { width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+    .property-card:hover .property-img img { transform: scale(1.07); }
+    .badge {
+      position: absolute; top: 15px; left: 15px; background: var(--accent); color: var(--white);
+      padding: 5px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-radius: 3px;
+    }
+    .badge.sold { background: #c0392b; }
+    .badge.lease { background: #2c7a7b; }
+    .property-body { padding: 25px; }
+    .property-price { color: var(--accent); font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+    .property-body h3 { font-size: 21px; margin-bottom: 5px; }
+    .property-body .address { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .features { display: flex; gap: 20px; border-top: 1px solid #eee; padding-top: 15px; font-size: 14px; color: var(--primary); }
+    .features span { display: flex; align-items: center; gap: 6px; }
+    .center { text-align: center; margin-top: 50px; }
+
+    /* ---------- About ---------- */
+    .about .container { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-img { position: relative; }
+    .about-img img { border-radius: var(--radius); box-shadow: var(--shadow); }
+    .about-img::after {
+      content: ''; position: absolute; inset: 25px -25px -25px 25px; border: 3px solid var(--accent);
+      border-radius: var(--radius); z-index: -1;
+    }
+    .about-text span { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 13px; font-weight: 600; }
+    .about-text h2 { font-size: 40px; margin: 10px 0 20px; }
+    .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .about-list { list-style: none; margin: 25px 0 35px; }
+    .about-list li { padding: 7px 0 7px 30px; position: relative; font-weight: 500; }
+    .about-list li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    /* ---------- Services ---------- */
+    .services { background: var(--light); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+    .service {
+      background: var(--white); padding: 40px 28px; text-align: center; border-radius: var(--radius);
+      box-shadow: var(--shadow); transition: .35s; border-bottom: 3px solid transparent;
+    }
+    .service:hover { border-bottom-color: var(--accent); transform: translateY(-6px); }
+    .service-icon {
+      width: 75px; height: 75px; margin: 0 auto 20px; border-radius: 50%; background: var(--light);
+      display: grid; place-items: center; font-size: 32px;
+    }
+    .service h3 { font-size: 22px; margin-bottom: 12px; }
+    .service p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .service a { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ---------- Appraisal CTA ---------- */
+    .cta {
+      text-align: center; color: var(--white); padding: 110px 0;
+      background: linear-gradient(rgba(29,43,58,.85), rgba(29,43,58,.85)),
+        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+    }
+    .cta h2 { color: var(--white); font-size: 46px; margin-bottom: 18px; }
+    .cta p { max-width: 640px; margin: 0 auto 35px; font-weight: 300; font-size: 17px; }
+    .cta .btn + .btn { margin-left: 15px; }
+
+    /* ---------- Team ---------- */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .agent { text-align: center; }
+    .agent-img { height: 320px; overflow: hidden; border-radius: var(--radius); margin-bottom: 20px; position: relative; }
+    .agent-img img { width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+    .agent:hover .agent-img img { transform: scale(1.05); }
+    .agent h3 { font-size: 21px; }
+    .agent p { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .agent .contact { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials { background: var(--light); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .testimonial { background: var(--white); padding: 40px 32px; border-radius: var(--radius); box-shadow: var(--shadow); position: relative; }
+    .testimonial::before {
+      content: '“'; position: absolute; top: 5px; right: 25px; font-size: 100px; color: var(--accent);
+      opacity: .25; font-family: 'Playfair Display', serif;
+    }
+    .stars { color: var(--accent); margin-bottom: 15px; letter-spacing: 3px; }
+    .testimonial p { font-style: italic; color: var(--muted); margin-bottom: 22px; }
+    .testimonial h4 { color: var(--primary); }
+    .testimonial small { color: var(--muted); }
+
+    /* ---------- Contact ---------- */
+    .contact-section .container { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; }
+    .contact-info h2 { font-size: 40px; margin-bottom: 20px; }
+    .contact-info p { color: var(--muted); margin-bottom: 30px; }
+    .info-item { display: flex; gap: 18px; margin-bottom: 25px; }
+    .info-item .icon {
+      width: 50px; height: 50px; flex-shrink: 0; background: var(--primary); color: var(--accent);
+      border-radius: 50%; display: grid; place-items: center; font-size: 20px;
+    }
+    .info-item h4 { color: var(--primary); }
+    .info-item span { color: var(--muted); font-size: 14px; }
+    .contact-form { background: var(--light); padding: 45px; border-radius: var(--radius); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width: 100%; padding: 14px; margin-bottom: 18px; border: 1px solid #ddd; border-radius: var(--radius);
+      font-family: inherit; font-size: 14px; background: var(--white);
+    }
+    .contact-form textarea { height: 140px; resize: vertical; }
+
+    /* ---------- Footer ---------- */
+    footer { background: #141f2b; color: #aab4bf; padding-top: 80px; font-size: 14px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 45px; padding-bottom: 60px; }
+    footer h4 { color: var(--white); font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 22px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 11px; }
+    footer a:hover { color: var(--accent); }
+    footer .logo-text { color: var(--white); }
+    footer .about-footer p { margin: 20px 0; }
+    .socials { display: flex; gap: 10px; }
+    .socials a {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid #3a4756; display: grid; place-items: center; transition: .3s;
+    }
+    .socials a:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    .newsletter input {
+      width: 100%; padding: 13px; border: none; border-radius: var(--radius); margin: 10px 0; font-family: inherit;
+    }
+    .newsletter .btn { width: 100%; }
+    .footer-bottom { border-top: 1px solid #263342; padding: 22px 0; font-size: 13px; }
+    .footer-bottom .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .property-grid, .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 46px; }
+    }
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      nav {
+        position: absolute; top: 85px; left: 0; right: 0; background: var(--white);
+        max-height: 0; overflow: hidden; transition: max-height .4s; box-shadow: var(--shadow);
+      }
+      nav.open { max-height: 600px; }
+      nav ul { flex-direction: column; gap: 0; padding: 15px 0; }
+      nav ul li { width: 100%; text-align: center; }
+      nav > ul > li > a { display: block; padding: 12px; }
+      .dropdown { display: none !important; }
+      .about .container, .contact-section .container { grid-template-columns: 1fr; }
+      .search-form { grid-template-columns: 1fr 1fr; }
+      .search-form input { grid-column: span 2; }
+      .stats .container { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .property-grid, .testimonial-grid, .service-grid, .team-grid, .footer-grid, .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .section-title h2, .about-text h2, .cta h2, .contact-info h2 { font-size: 30px; }
+      .search-form { grid-template-columns: 1fr; }
+      .search-form input { grid-column: auto; }
+      .cta .btn + .btn { margin: 15px 0 0; }
+      .topbar .social { display: none; }
+      .contact-form { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container">
+      <div>📞 <a href="tel:0200000000">(02) 0000 0000</a> &nbsp;|&nbsp; ✉️ <a href="mailto:info@example.com.au">info@example.com.au</a></div>
+      <div class="social">
+        <a href="#">Facebook</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-mark">K</div>
+        <div class="logo-text">Karma<small>REALTY</small></div>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#properties">Buy</a>
+            <ul class="dropdown">
+              <li><a href="#">For Sale</a></li>
+              <li><a href="#">Open Homes</a></li>
+              <li><a href="#">Auctions</a></li>
+              <li><a href="#">Recently Sold</a></li>
+            </ul>
+          </li>
+          <li><a href="#services">Sell</a>
+            <ul class="dropdown">
+              <li><a href="#">Request an Appraisal</a></li>
+              <li><a href="#">Why Sell With Us</a></li>
+              <li><a href="#">Market Reports</a></li>
+            </ul>
+          </li>
+          <li><a href="#services">Rent</a>
+            <ul class="dropdown">
+              <li><a href="#">For Lease</a></li>
+              <li><a href="#">Property Management</a></li>
+              <li><a href="#">Tenant Application</a></li>
+              <li><a href="#">Maintenance Request</a></li>
+            </ul>
+          </li>
+          <li><a href="#about">About</a>
+            <ul class="dropdown">
+              <li><a href="#about">Our Story</a></li>
+              <li><a href="#team">Our Team</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#appraisal" class="btn nav-cta">Free Appraisal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Your Next Chapter Starts at Home</h1>
+        <p>Local expertise, honest advice and results-driven service for buyers, sellers, landlords and tenants.</p>
+        <div class="search-box">
+          <div class="search-tabs">
+            <button class="active">Buy</button>
+            <button>Rent</button>
+            <button>Sold</button>
+          </div>
+          <form class="search-form" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Search by suburb, postcode or address" />
+            <select>
+              <option>Property Type</option>
+              <option>House</option>
+              <option>Apartment</option>
+              <option>Townhouse</option>
+              <option>Land</option>
+            </select>
+            <select>
+              <option>Bedrooms</option>
+              <option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option>
+            </select>
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stat"><h3>1,200+</h3><p>Properties Sold</p></div>
+      <div class="stat"><h3>15+</h3><p>Years Experience</p></div>
+      <div class="stat"><h3>600+</h3><p>Properties Managed</p></div>
+      <div class="stat"><h3>98%</h3><p>Client Satisfaction</p></div>
+    </div>
+  </section>
+
+  <!-- Featured Properties -->
+  <section class="section properties" id="properties">
+    <div class="container">
+      <div class="section-title">
+        <span>Featured Listings</span>
+        <h2>Explore Our Latest Properties</h2>
+        <p>Browse a selection of homes currently on the market across our local area.</p>
+      </div>
+      <div class="property-grid">
+        <div class="property-card">
+          <div class="property-img">
+            <span class="badge">For Sale</span>
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" alt="Family home" />
+          </div>
+          <div class="property-body">
+            <div class="property-price">Offers Above $1,250,000</div>
+            <h3>Modern Family Living</h3>
+            <p class="address">12 Example Street, Suburb NSW 2000</p>
+            <div class="features"><span>🛏 4</span><span>🛁 2</span><span>🚗 2</span><span>📐 560m²</span></div>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img">
+            <span class="badge lease">For Lease</span>
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Apartment" />
+          </div>
+          <div class="property-body">
+            <div class="property-price">$650 per week</div>
+            <h3>Stylish City Apartment</h3>
+            <p class="address">5/48 Sample Avenue, Suburb NSW 2000</p>
+            <div class="features"><span>🛏 2</span><span>🛁 2</span><span>🚗 1</span><span>📐 95m²</span></div>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img">
+            <span class="badge sold">Sold</span>
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Sold home" />
+          </div>
+          <div class="property-body">
+            <div class="property-price">Sold $1,480,000</div>
+            <h3>Charming Character Home</h3>
+            <p class="address">7 Placeholder Road, Suburb NSW 2000</p>
+            <div class="features"><span>🛏 3</span><span>🛁 2</span><span>🚗 2</span><span>📐 610m²</span></div>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img">
+            <span class="badge">For Sale</span>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Luxury home" />
+          </div>
+          <div class="property-body">
+            <div class="property-price">Auction - Contact Agent</div>
+            <h3>Luxury Entertainer</h3>
+            <p class="address">21 Demo Crescent, Suburb NSW 2000</p>
+            <div class="features"><span>🛏 5</span><span>🛁 3</span><span>🚗 2</span><span>📐 720m²</span></div>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img">
+            <span class="badge">For Sale</span>
+            <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=800&q=80" alt="Townhouse" />
+          </div>
+          <div class="property-body">
+            <div class="property-price">$899,000 - $949,000</div>
+            <h3>Contemporary Townhouse</h3>
+            <p class="address">3/15 Test Lane, Suburb NSW 2000</p>
+            <div class="features"><span>🛏 3</span><span>🛁 2</span><span>🚗 1</span><span>📐 210m²</span></div>
+          </div>
+        </div>
+        <div class="property-card">
+          <div class="property-img">
+            <span class="badge lease">For Lease</span>
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" alt="House for lease" />
+          </div>
+          <div class="property-body">
+            <div class="property-price">$820 per week</div>
+            <h3>Spacious Garden Home</h3>
+            <p class="address">44 Mock Parade, Suburb NSW 2000</p>
+            <div class="features"><span>🛏 4</span><span>🛁 2</span><span>🚗 2</span><span>📐 590m²</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="center"><a href="#" class="btn">View All Properties</a></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Agent handing over keys" />
+      </div>
+      <div class="about-text">
+        <span>About Us</span>
+        <h2>Real Estate Done With Integrity</h2>
+        <p>We are a locally owned agency built on a simple idea: treat every client the way you would want to be treated. Our team combines deep local knowledge with modern marketing to deliver outstanding results.</p>
+        <p>Whether you're selling your family home, buying your first property or looking for a reliable property manager, we're here to guide you every step of the way.</p>
+        <ul class="about-list">
+          <li>Honest, transparent advice</li>
+          <li>Premium marketing for every listing</li>
+          <li>Dedicated property management team</li>
+          <li>Proven local sales results</li>
+        </ul>
+        <a href="#team" class="btn">Meet the Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <span>What We Do</span>
+        <h2>Our Services</h2>
+        <p>A full-service agency covering every stage of your property journey.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service">
+          <div class="service-icon">🏡</div>
+          <h3>Sales</h3>
+          <p>Strategic pricing, campaign marketing and skilled negotiation to achieve a premium result.</p>
+          <a href="#">Learn More →</a>
+        </div>
+        <div class="service">
+          <div class="service-icon">🔑</div>
+          <h3>Leasing</h3>
+          <p>Quality tenants found quickly through thorough screening and targeted advertising.</p>
+          <a href="#">Learn More →</a>
+        </div>
+        <div class="service">
+          <div class="service-icon">📋</div>
+          <h3>Property Management</h3>
+          <p>Proactive management that protects your investment and maximises your return.</p>
+          <a href="#">Learn More →</a>
+        </div>
+        <div class="service">
+          <div class="service-icon">📈</div>
+          <h3>Appraisals</h3>
+          <p>Accurate, obligation-free market appraisals backed by current local data.</p>
+          <a href="#">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="appraisal">
+    <div class="container">
+      <h2>What's Your Property Worth?</h2>
+      <p>Get a free, no-obligation market appraisal from one of our local experts and find out what your home could achieve in today's market.</p>
+      <a href="#contact" class="btn">Book a Sales Appraisal</a>
+      <a href="#contact" class="btn btn-outline">Rental Appraisal</a>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-title">
+        <span>Our People</span>
+        <h2>Meet Our Team</h2>
+        <p>Experienced professionals who are passionate about property and the community.</p>
+      </div>
+      <div class="team-grid">
+        <div class="agent">
+          <div class="agent-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Agent" /></div>
+          <h3>Alex Morgan</h3><p>Principal</p><div class="contact">0400 000 001</div>
+        </div>
+        <div class="agent">
+          <div class="agent-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Agent" /></div>
+          <h3>Sarah Patel</h3><p>Sales Agent</p><div class="contact">0400 000 002</div>
+        </div>
+        <div class="agent">
+          <div class="agent-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Agent" /></div>
+          <h3>James Lee</h3><p>Sales Agent</p><div class="contact">0400 000 003</div>
+        </div>
+        <div class="agent">
+          <div class="agent-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Agent" /></div>
+          <h3>Emily Chen</h3><p>Property Manager</p><div class="contact">0400 000 004</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <span>Testimonials</span>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Professional from start to finish. The team kept us informed throughout the campaign and achieved a price well above our expectations."</p>
+          <h4>Michael & Jane</h4><small>Vendors</small>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"As first home buyers we had lots of questions, and they were always patient and helpful. We couldn't be happier with our new home."</p>
+          <h4>Priya S.</h4><small>Buyer</small>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Switching our investment property to this team was the best decision. Responsive, organised and genuinely care about our asset."</p>
+          <h4>David R.</h4><small>Landlord</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Have a question about buying, selling or renting? Our friendly team is ready to help. Reach out today.</p>
+        <div class="info-item"><div class="icon">📍</div><div><h4>Office</h4><span>Shop 1, 100 Example Street, Suburb NSW 2000</span></div></div>
+        <div class="info-item"><div class="icon">📞</div><div><h4>Phone</h4><span>(02) 0000 0000</span></div></div>
+        <div class="info-item"><div class="icon">✉️</div><div><h4>Email</h4><span>info@example.com.au</span></div></div>
+        <div class="info-item"><div class="icon">🕘</div><div><h4>Hours</h4><span>Mon–Fri 9am–5:30pm · Sat 9am–4pm</span></div></div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will be in touch shortly.'); this.reset();">
+        <div class="form-row">
+          <input type="text" placeholder="First Name *" required />
+          <input type="text" placeholder="Last Name *" required />
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Email Address *" required />
+          <input type="tel" placeholder="Phone Number" />
+        </div>
+        <select>
+          <option>I'm interested in...</option>
+          <option>Selling my property</option>
+          <option>Buying a property</option>
+          <option>Renting a property</option>
+          <option>Property management</option>
+          <option>Something else</option>
+        </select>
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit" class="btn">Send Enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="about-footer">
+        <a href="#" class="logo"><div class="logo-mark">K</div><div class="logo-text">Karma<small>REALTY</small></div></a>
+        <p>A local real estate agency dedicated to delivering exceptional results and a genuinely personal service.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#properties">Buy</a></li>
+          <li><a href="#services">Sell</a></li>
+          <li><a href="#services">Rent</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Residential Sales</a></li>
+          <li><a href="#">Property Management</a></li>
+          <li><a href="#">Leasing</a></li>
+          <li><a href="#">Free Appraisal</a></li>
+          <li><a href="#">Tenant Forms</a></li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h4>Newsletter</h4>
+        <p>Subscribe for new listings, market updates and property news.</p>
+        <form onsubmit="event.preventDefault(); alert('Subscribed!'); this.reset();">
+          <input type="email" placeholder="Your email address" required />
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2025 Karma Realty. All rights reserved.</span>
+        <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Search tab switching
+    document.querySelectorAll('.search-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.search-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    // Close mobile menu on link click
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => document.querySelector('nav').classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
