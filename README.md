@@ -1,2 +1,2 @@
-# karmarealty
+# karma
 Website build
